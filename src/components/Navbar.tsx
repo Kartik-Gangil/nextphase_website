@@ -57,15 +57,16 @@ export default function Navbar({
             animate="show"
             className="hidden md:flex items-center gap-8"
           >
-            <motion.a variants={navLinkItem} href="#how-we-grow" className="text-sm font-medium text-on-surface-variant hover:text-white transition-colors">Home</motion.a>
-            <motion.a variants={navLinkItem} href="#solutions" className="text-sm font-medium text-on-surface-variant hover:text-white transition-colors">Projects</motion.a>
+            <motion.a variants={navLinkItem} href="#hero" className="text-sm font-medium text-on-surface-variant hover:text-white transition-colors">Home</motion.a>
+            <motion.a variants={navLinkItem} href="#projects" className="text-sm font-medium text-on-surface-variant hover:text-white transition-colors">Projects</motion.a>
             <motion.a variants={navLinkItem} href="#growth-score" className="text-sm font-medium text-on-surface-variant hover:text-white transition-colors">Growth Hub</motion.a>
-            <motion.a variants={navLinkItem} href="#industries" className="text-sm font-medium text-on-surface-variant hover:text-white transition-colors">Careers</motion.a>
+            <motion.a variants={navLinkItem} href="#how-we-grow" className="text-sm font-medium text-on-surface-variant hover:text-white transition-colors">Approach</motion.a>
+            <motion.a variants={navLinkItem} href="#industries" className="text-sm font-medium text-on-surface-variant hover:text-white transition-colors">Industries</motion.a>
             <motion.a variants={navLinkItem} href="#contact" className="text-sm font-medium text-on-surface-variant hover:text-white transition-colors">Contact</motion.a>
             <motion.button variants={navLinkItem} onClick={() => {
               setIsOpen(false);
               onToggleComingSoon();
-            }} className="text-sm font-medium text-on-surface-variant hover:text-white transition-colors">Blog</motion.button>
+            }} className="text-sm font-medium text-on-surface-variant hover:cursor-pointer hover:text-white transition-colors">Blog</motion.button>
           </motion.div>
 
           <motion.div
@@ -118,7 +119,7 @@ export default function Navbar({
               Home
             </a>
             <a
-              href="#solutions"
+              href="#projects"
               onClick={() => setIsOpen(false)}
               className="block px-3 py-2 rounded-md text-base font-medium text-on-surface-variant hover:text-white hover:bg-surface-container"
             >

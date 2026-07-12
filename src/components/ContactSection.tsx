@@ -62,7 +62,7 @@ export default function ContactSection() {
               <div className="flex flex-col sm:flex-row items-center gap-6 mb-6 w-full">
                 <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-2 border-primary/20 flex-shrink-0">
                   <Image
-                    src="/sarah_chen.png"
+                    src="/radhamohan.png"
                     alt="Sarah Chen"
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
@@ -70,7 +70,7 @@ export default function ContactSection() {
                   />
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold text-white mb-1">Radha Mohan Sharma</h3>
+                  <h3 className="text-xl font-bold text-white mb-1">Radhamohan Sharma</h3>
                   <p className="text-xs font-bold text-primary tracking-widest uppercase">
                     CEO & Founder
                   </p>
@@ -200,8 +200,8 @@ export default function ContactSection() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="flex flex-col text-left">
+                <div className="">
+                  {/* <div className="flex flex-col text-left">
                     <label htmlFor="country" className="text-xs font-bold text-text-secondary uppercase mb-2">Country</label>
                     <select
                       id="country"
@@ -216,7 +216,7 @@ export default function ContactSection() {
                       <option value="Canada">Canada</option>
                       <option value="Australia">Australia</option>
                     </select>
-                  </div>
+                  </div> */}
                   <div className="flex flex-col text-left">
                     <label htmlFor="dateTime" className="text-xs font-bold text-text-secondary uppercase mb-2">Preferred Time & Date *</label>
                     <input

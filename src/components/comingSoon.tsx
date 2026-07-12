@@ -72,7 +72,7 @@ export default function ComingSoon({ onBackToSite }: { onBackToSite: () => void 
                     animate={{ opacity: 1 }}
                     transition={{ delay: 0.8 }}
                     onClick={onBackToSite}
-                    className="mt-8 rounded-full border border-white/20 px-5 py-2 text-sm font-semibold text-white/80 transition hover:text-white"
+                    className="mt-8 rounded-full border border-white/20 px-5 py-2 text-sm font-semibold text-white/80 transition hover:text-white hover:cursor-pointer"
                 >
                     Back to website
                 </motion.button>

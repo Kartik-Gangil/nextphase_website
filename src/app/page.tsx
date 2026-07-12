@@ -7,6 +7,7 @@ import Metrics from "@/components/Metrics";
 import GrowthScore from "@/components/GrowthScore";
 import HowWeHelp from "@/components/HowWeHelp";
 import Solutions from "@/components/Solutions";
+import Projects from "@/components/Projects";
 import Industries from "@/components/Industries";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
@@ -17,16 +18,17 @@ export default function Home() {
 
   return (
     <>
-      <Navbar
-        isComingSoon={showComingSoon}
-        onToggleComingSoon={() => setShowComingSoon((prev) => !prev)}
-      />
+
       {showComingSoon ? (
         <main className="flex-1 flex flex-col">
           <ComingSoon onBackToSite={() => setShowComingSoon(false)} />
         </main>
       ) : (
         <>
+          <Navbar
+            isComingSoon={showComingSoon}
+            onToggleComingSoon={() => setShowComingSoon((prev) => !prev)}
+          />
           <main className="flex-1 flex flex-col">
             <Hero />
             <Metrics />
@@ -34,10 +36,12 @@ export default function Home() {
               onToggleComingSoon={() => setShowComingSoon(true)} />
             <HowWeHelp />
             <Solutions />
+            <Projects />
             <Industries />
             <ContactSection />
           </main>
-          <Footer />
+          <Footer isComingSoon={showComingSoon}
+              onToggleComingSoon={() => setShowComingSoon(true)} />
         </>
       )}
     </>

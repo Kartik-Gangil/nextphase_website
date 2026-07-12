@@ -52,6 +52,7 @@ export default function Solutions() {
 
   return (
     <section
+    id="solutions"
       ref={ref}
       className="py-20 lg:py-28 bg-surface-container-lowest/20 relative overflow-hidden"
     >
@@ -177,13 +178,13 @@ export default function Solutions() {
                 </ul>
 
                 {/* CTA */}
-                <a
+                {/* <a
                   href={sol.link}
                   className="inline-flex items-center gap-1 text-sm font-bold text-primary group-hover:gap-2 transition-all"
                 >
                   {sol.linkLabel}
                   <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </a>
+                </a> */}
               </motion.div>
             );
           })}

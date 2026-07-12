@@ -2,7 +2,13 @@
 import { ArrowUp, Mail, Phone, MapPin } from "lucide-react";
 import Image from "next/image";
 
-export default function Footer() {
+export default function Footer({
+  isComingSoon,
+  onToggleComingSoon,
+}: {
+  isComingSoon: boolean;
+  onToggleComingSoon: () => void;
+}) {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -35,7 +41,7 @@ export default function Footer() {
                 rel="noreferrer noopener"
                 className="w-8 h-8 rounded-lg bg-surface border border-outline-variant/10 flex items-center justify-center text-text-secondary hover:text-white hover:border-primary/45 transition-all"
               >
-                
+
                 <Image src={"https://upload.wikimedia.org/wikipedia/commons/f/f8/LinkedIn_icon_circle.svg"}
                   width={1000} height={1000} alt="Linkedin" />
               </a>
@@ -45,7 +51,7 @@ export default function Footer() {
                 rel="noreferrer noopener"
                 className="w-8 h-8 rounded-lg bg-surface border border-outline-variant/10 flex items-center justify-center text-text-secondary hover:text-white hover:border-primary/45 transition-all"
               >
-               
+
                 <Image src={"https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg"}
                   width={1000} height={1000} alt="instagram" />
               </a>
@@ -55,7 +61,7 @@ export default function Footer() {
                 rel="noreferrer noopener"
                 className="w-8 h-8 rounded-lg bg-surface border border-outline-variant/10 flex items-center justify-center text-text-secondary hover:text-white hover:border-primary/45 transition-all"
               >
-               
+
                 <Image src={"https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg"}
                   width={1000} height={1000} alt="facebook" />
               </a>
@@ -84,13 +90,13 @@ export default function Footer() {
             <h4 className="text-xs font-bold text-white tracking-wider uppercase mb-5">Company</h4>
             <ul className="space-y-3.5">
               <li>
-                <a href="#how-we-grow" className="text-sm font-semibold text-text-secondary hover:text-white transition-colors">About Us</a>
-              </li>
-              <li>
                 <a href="#how-we-grow" className="text-sm font-semibold text-text-secondary hover:text-white transition-colors">Our Approach</a>
               </li>
               <li>
-                <a href="#contact" className="text-sm font-semibold text-text-secondary hover:text-white transition-colors">Careers</a>
+                <button onClick={(e) => onToggleComingSoon()} className="hover:cursor-pointer text-sm font-semibold text-text-secondary hover:text-white transition-colors">About Us</button>
+              </li>
+              <li>
+                <button onClick={(e) => onToggleComingSoon()} className="hover:cursor-pointer text-sm font-semibold text-text-secondary hover:text-white transition-colors">Careers</button>
               </li>
               {/* <li>
                 <a href="#solutions" className="text-sm font-semibold text-text-secondary hover:text-white transition-colors">Case Studies</a>
@@ -103,6 +109,15 @@ export default function Footer() {
             <h4 className="text-xs font-bold text-white tracking-wider uppercase mb-5">Resources</h4>
             <ul className="space-y-3.5">
               <li>
+                <button onClick={(e) => onToggleComingSoon()} className="hover:cursor-pointer text-sm font-semibold text-text-secondary hover:text-white transition-colors">Profile</button>
+              </li>
+              <li>
+                <button onClick={(e) => onToggleComingSoon()} className="hover:cursor-pointer text-sm font-semibold text-text-secondary hover:text-white transition-colors">Blog</button>
+              </li>
+              <li>
+                <button onClick={(e) => onToggleComingSoon()} className="hover:cursor-pointer text-sm font-semibold text-text-secondary hover:text-white transition-colors">Case Studies</button>
+              </li>
+              {/* <li>
                 <a href="#how-we-grow" className="text-sm font-semibold text-text-secondary hover:text-white transition-colors">Profile</a>
               </li>
               <li>
@@ -110,7 +125,7 @@ export default function Footer() {
               </li>
               <li>
                 <a href="#solutions" className="text-sm font-semibold text-text-secondary hover:text-white transition-colors">Case Studies</a>
-              </li>
+              </li> */}
             </ul>
           </div>
 

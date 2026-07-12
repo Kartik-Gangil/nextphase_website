@@ -29,7 +29,7 @@ const itemVariants: Variants = {
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden pt-20 pb-16 lg:pt-28 lg:pb-35">
+    <section id="hero" className="relative overflow-hidden pt-20 pb-16 lg:pt-28 lg:pb-35">
       {/* Background Image */}
       <Image
         src="/bg.png"

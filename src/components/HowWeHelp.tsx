@@ -181,7 +181,7 @@ export default function HowWeHelp() {
                   </motion.div>
 
                   {/* Card */}
-                  <div className="rounded-2xl border border-white/10 bg-surface/50 p-6 backdrop-blur transition-all duration-300 group-hover:border-primary/40 group-hover:shadow-[0_0_30px_rgba(0,150,255,0.12)]">
+                  <div className="h-full rounded-2xl border border-white/10 bg-surface/50 p-6 backdrop-blur transition-all duration-300 group-hover:border-primary/40 group-hover:shadow-[0_0_30px_rgba(0,150,255,0.12)]">
                     <h3 className="mb-3 text-xl font-bold text-white transition-colors group-hover:text-primary">
                       {step.title}
                     </h3>
