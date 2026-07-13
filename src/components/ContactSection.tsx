@@ -7,24 +7,56 @@ import { Phone, Mail, Calendar, ShieldCheck, ArrowRight, Sparkles, CheckCircle2 
 export default function ContactSection() {
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
-  const [country, setCountry] = useState("United States");
   const [dateTime, setDateTime] = useState("");
   const [message, setMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  const handleBook = (e: React.FormEvent) => {
+  const handleBook = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!fullName || !email || !dateTime) {
       alert("Please fill in Name, Email, and Preferred Time.");
       return;
     }
 
-    setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSubmitted(true);
-    }, 1500);
+    try {
+      setIsSubmitting(true);
+
+      const response = await fetch("/api/contact/", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          fullName,
+          email,
+          dateTime,
+          message,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message);
+      }
+      // Reset form
+      setFullName("");
+      setEmail("");
+      setDateTime("");
+      setMessage("");
+      
+      setIsSubmitted(true)
+
+    } catch (error: any) {
+      alert(error.message || "Something went wrong.");
+    }
+    finally {
+      setTimeout(() => {
+        setIsSubmitting(false);
+        setIsSubmitted(true);
+      }, 1500);
+    }
   };
 
   return (

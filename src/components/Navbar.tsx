@@ -30,6 +30,18 @@ export default function Navbar({
 }) {
   const [isOpen, setIsOpen] = useState(false);
 
+  const handleMobileNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    setIsOpen(false);
+    // Small delay to let the exit animation start before scrolling
+    setTimeout(() => {
+      const target = document.querySelector(href);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth" });
+      }
+    }, 150);
+  };
+
   return (
     <motion.nav
       initial={{ y: -30, opacity: 0 }}
@@ -112,36 +124,43 @@ export default function Navbar({
             className="md:hidden glass border-t border-outline-variant/10 px-4 pt-4 pb-6 space-y-3 overflow-hidden"
           >
             <a
-              href="#how-we-grow"
-              onClick={() => setIsOpen(false)}
+              href="#hero"
+              onClick={(e) => handleMobileNavClick(e, "#hero")}
               className="block px-3 py-2 rounded-md text-base font-medium text-on-surface-variant hover:text-white hover:bg-surface-container"
             >
               Home
             </a>
             <a
               href="#projects"
-              onClick={() => setIsOpen(false)}
+              onClick={(e) => handleMobileNavClick(e, "#projects")}
               className="block px-3 py-2 rounded-md text-base font-medium text-on-surface-variant hover:text-white hover:bg-surface-container"
             >
               Projects
             </a>
             <a
-              href="#industries"
-              onClick={() => setIsOpen(false)}
+              href="#growth-score"
+              onClick={(e) => handleMobileNavClick(e, "#growth-score")}
               className="block px-3 py-2 rounded-md text-base font-medium text-on-surface-variant hover:text-white hover:bg-surface-container"
             >
               Growth Hub
             </a>
             <a
-              href="#growth-score"
-              onClick={() => setIsOpen(false)}
+              href="#how-we-grow"
+              onClick={(e) => handleMobileNavClick(e, "#how-we-grow")}
               className="block px-3 py-2 rounded-md text-base font-medium text-on-surface-variant hover:text-white hover:bg-surface-container"
             >
-              Careers
+              Approach
+            </a>
+            <a
+              href="#industries"
+              onClick={(e) => handleMobileNavClick(e, "#industries")}
+              className="block px-3 py-2 rounded-md text-base font-medium text-on-surface-variant hover:text-white hover:bg-surface-container"
+            >
+              Industries
             </a>
             <a
               href="#contact"
-              onClick={() => setIsOpen(false)}
+              onClick={(e) => handleMobileNavClick(e, "#contact")}
               className="block px-3 py-2 rounded-md text-base font-medium text-on-surface-variant hover:text-white hover:bg-surface-container"
             >
               Contact
@@ -165,7 +184,7 @@ export default function Navbar({
             <div className="pt-4 border-t border-outline-variant/10">
               <a
                 href="#growth-score"
-                onClick={() => setIsOpen(false)}
+                onClick={(e) => handleMobileNavClick(e, "#growth-score")}
                 className="flex items-center justify-center gap-2 rounded-lg bg-primary-container px-4 py-3 text-sm font-semibold text-white hover:bg-primary-container/90 transition-all w-full"
               >
                 Analyze My Business

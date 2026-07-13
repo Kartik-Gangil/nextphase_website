@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { ArrowUpRight, Globe, Megaphone, TrendingUp, Cpu, Smartphone } from "lucide-react";
+import Link from "next/link";
 
 interface Project {
     title: string;
@@ -14,6 +15,7 @@ interface Project {
     tech: string[];
     gradient: string;
     borderGlow: string;
+    link?: string
 }
 
 const categories = ["All", "Technology", "Marketing", "Business Solutions", "Saas"];
@@ -26,9 +28,10 @@ const projects: Project[] = [
         icon: Globe,
         metric: "+142%",
         metricLabel: "Conversion Rate",
-        tech: ["React.js", "Express", "Razorpay", "Tailwind", "Zenodo" , "AWS"],
+        tech: ["React.js", "Express", "Razorpay", "Tailwind", "Zenodo", "AWS"],
         gradient: "from-primary-container/20 to-tertiary/20",
         borderGlow: "hover:shadow-primary/10",
+        link: "https://varsharesearchorganization.com/"
     },
     {
         title: "ReadmeUp",
@@ -40,6 +43,7 @@ const projects: Project[] = [
         tech: ["TypeScript", "Vercel", "Gemini", "Next.js"],
         gradient: "from-purple-600/20 to-pink-500/20",
         borderGlow: "hover:shadow-purple-500/10",
+        link: "https://readmeup.creovateio.in/"
     },
     {
         title: "HeyChat",
@@ -61,9 +65,10 @@ const projects: Project[] = [
         icon: Smartphone,
         metric: "100+",
         metricLabel: "Leads",
-        tech: ["SEO", "React", "Growth Funnels", "MongoDB" , "Express" , "Hostinger"],
+        tech: ["SEO", "React", "Growth Funnels", "MongoDB", "Express", "Hostinger"],
         gradient: "from-emerald-600/20 to-teal-500/20",
         borderGlow: "hover:shadow-emerald-500/10",
+        link: "https://leelafacility.in/"
     },
     {
         title: "Retina Flow",
@@ -86,6 +91,7 @@ const projects: Project[] = [
         tech: ["Financial Modeling", "Process Mapping", "Scale Strategy"],
         gradient: "from-red-600/20 to-rose-500/20",
         borderGlow: "hover:shadow-rose-500/10",
+        link: "https://shrijideveloper.in/"
     }
 ];
 
@@ -183,57 +189,59 @@ export default function Projects() {
                                     whileHover={{ y: -6 }}
                                     className={`flex flex-col bg-surface-container/20 border border-outline-variant/10 rounded-xl p-6 hover-glow relative group overflow-hidden ${project.borderGlow}`}
                                 >
-                                    {/* Decorative background gradient */}
-                                    <div className={`absolute -right-16 -top-16 w-32 h-32 rounded-full bg-gradient-to-br ${project.gradient} blur-2xl group-hover:scale-150 transition-transform duration-500`} />
+                                    <Link href={project.link || "#"}>
+                                        {/* Decorative background gradient */}
+                                        <div className={`absolute -right-16 -top-16 w-32 h-32 rounded-full bg-gradient-to-br ${project.gradient} blur-2xl group-hover:scale-150 transition-transform duration-500`} />
 
-                                    {/* Header / Icon */}
-                                    <div className="flex items-center justify-between mb-6">
-                                        <div className="w-10 h-10 rounded-lg bg-surface-container-high/40 border border-outline-variant/10 flex items-center justify-center text-primary">
-                                            <Icon className="w-5 h-5" />
-                                        </div>
-                                        <span className="text-xs font-bold text-text-secondary uppercase tracking-widest bg-surface-container/40 px-3 py-1 rounded-full border border-outline-variant/10">
-                                            {project.category}
-                                        </span>
-                                    </div>
-
-                                    {/* Content */}
-                                    <div className="flex-grow">
-                                        <h3 className="text-xl font-bold text-white mb-2 group-hover:text-primary transition-colors flex items-center gap-1.5">
-                                            {project.title}
-                                            <ArrowUpRight className="w-4 h-4 opacity-0 -translate-y-1 translate-x-1 group-hover:opacity-100 group-hover:translate-y-0 group-hover:translate-x-0 transition-all duration-300 text-primary" />
-                                        </h3>
-                                        <p className="text-sm text-text-secondary leading-relaxed mb-6">
-                                            {project.description}
-                                        </p>
-                                    </div>
-
-                                    {/* Divider */}
-                                    <div className="h-px bg-outline-variant/10 w-full mb-6" />
-
-                                    {/* Metrics & Tech */}
-                                    <div className="space-y-5">
-                                        {/* Metric */}
-                                        <div className="flex flex-col">
-                                            <span className="text-3xl font-extrabold text-white tracking-tight leading-none">
-                                                {project.metric}
-                                            </span>
-                                            <span className="text-[10px] font-bold text-primary tracking-widest uppercase mt-1.5">
-                                                {project.metricLabel}
+                                        {/* Header / Icon */}
+                                        <div className="flex items-center justify-between mb-6">
+                                            <div className="w-10 h-10 rounded-lg bg-surface-container-high/40 border border-outline-variant/10 flex items-center justify-center text-primary">
+                                                <Icon className="w-5 h-5" />
+                                            </div>
+                                            <span className="text-xs font-bold text-text-secondary uppercase tracking-widest bg-surface-container/40 px-3 py-1 rounded-full border border-outline-variant/10">
+                                                {project.category}
                                             </span>
                                         </div>
 
-                                        {/* Tech tags */}
-                                        <div className="flex flex-wrap gap-1.5">
-                                            {project.tech.map((t) => (
-                                                <span
-                                                    key={t}
-                                                    className="text-[10px] font-semibold text-on-surface-variant/80 bg-surface-container-highest/20 border border-outline-variant/10 px-2 py-0.5 rounded"
-                                                >
-                                                    {t}
+                                        {/* Content */}
+                                        <div className="flex-grow">
+                                            <h3 className="text-xl font-bold text-white mb-2 group-hover:text-primary transition-colors flex items-center gap-1.5">
+                                                {project.title}
+                                                <ArrowUpRight className="w-4 h-4 opacity-0 -translate-y-1 translate-x-1 group-hover:opacity-100 group-hover:translate-y-0 group-hover:translate-x-0 transition-all duration-300 text-primary" />
+                                            </h3>
+                                            <p className="text-sm text-text-secondary leading-relaxed mb-6">
+                                                {project.description}
+                                            </p>
+                                        </div>
+
+                                        {/* Divider */}
+                                        <div className="h-px bg-outline-variant/10 w-full mb-6" />
+
+                                        {/* Metrics & Tech */}
+                                        <div className="space-y-5">
+                                            {/* Metric */}
+                                            <div className="flex flex-col">
+                                                <span className="text-3xl font-extrabold text-white tracking-tight leading-none">
+                                                    {project.metric}
                                                 </span>
-                                            ))}
+                                                <span className="text-[10px] font-bold text-primary tracking-widest uppercase mt-1.5">
+                                                    {project.metricLabel}
+                                                </span>
+                                            </div>
+
+                                            {/* Tech tags */}
+                                            <div className="flex flex-wrap gap-1.5">
+                                                {project.tech.map((t) => (
+                                                    <span
+                                                        key={t}
+                                                        className="text-[10px] font-semibold text-on-surface-variant/80 bg-surface-container-highest/20 border border-outline-variant/10 px-2 py-0.5 rounded"
+                                                    >
+                                                        {t}
+                                                    </span>
+                                                ))}
+                                            </div>
                                         </div>
-                                    </div>
+                                    </Link>
                                 </motion.div>
                             );
                         })}

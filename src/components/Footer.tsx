@@ -36,13 +36,13 @@ export default function Footer({
             {/* Socials */}
             <div className="flex items-center gap-4">
               <a
-                href="https://linkedin.com"
+                href="https://share.google/02RpYUd1icpT4ykCi"
                 target="_blank"
                 rel="noreferrer noopener"
                 className="w-8 h-8 rounded-lg bg-surface border border-outline-variant/10 flex items-center justify-center text-text-secondary hover:text-white hover:border-primary/45 transition-all"
               >
 
-                <Image src={"https://upload.wikimedia.org/wikipedia/commons/f/f8/LinkedIn_icon_circle.svg"}
+                <Image src={"https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Google_%22G%22_logo.svg/960px-Google_%22G%22_logo.svg.png"}
                   width={1000} height={1000} alt="Linkedin" />
               </a>
               <a
@@ -56,7 +56,7 @@ export default function Footer({
                   width={1000} height={1000} alt="instagram" />
               </a>
               <a
-                href="https://linkedin.com"
+                href="https://www.facebook.com/profile.php?id=61590275174869&sk=reels_tab"
                 target="_blank"
                 rel="noreferrer noopener"
                 className="w-8 h-8 rounded-lg bg-surface border border-outline-variant/10 flex items-center justify-center text-text-secondary hover:text-white hover:border-primary/45 transition-all"
@@ -140,8 +140,8 @@ export default function Footer({
             </div>
             <div className="flex items-start gap-2.5 text-sm font-semibold text-text-secondary">
               <Phone className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
-              <a href="tel:+919808467708" className="hover:text-white transition-colors">
-                +91 98084 67708
+              <a href="tel:+917470451658" className="hover:text-white transition-colors">
+                +917470451658
               </a>
             </div>
             <div className="flex items-start gap-2.5 text-sm font-semibold text-text-secondary">
